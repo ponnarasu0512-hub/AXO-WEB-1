@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Almarai', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Premium Light Tech Grid Backdrop with Sky Blue Lines */
+.tech-grid-bg {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(14, 165, 233, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 165, 233, 0.04) 1px, transparent 1px);
+}
+
+.noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Custom Soft Nebula Backdrop Glows */
+.nebula-glow-blue {
+  filter: blur(100px);
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, rgba(14, 165, 233, 0) 70%);
+}
+
+.nebula-glow-indigo {
+  filter: blur(100px);
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0) 70%);
+}
+
+/* Glassmorphism 3D Sphere & Shadow */
+.glass-sphere {
+  box-shadow: 
+    inset -10px -10px 30px rgba(0, 0, 0, 0.03),
+    inset 10px 10px 20px rgba(255, 255, 255, 0.9),
+    0 15px 45px rgba(14, 165, 233, 0.08),
+    0 2px 5px rgba(14, 165, 233, 0.03);
+}
+
+.orbital-ring {
+  filter: drop-shadow(0 0 10px rgba(14, 165, 233, 0.55)) drop-shadow(0 0 20px rgba(14, 165, 233, 0.25));
+}
+
+.glow-glow {
+  filter: drop-shadow(0 2px 8px rgba(14, 165, 233, 0.15));
+}
+
+/* Animations */
+@keyframes pulseLattice {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.025);
+  }
+}
+
+@keyframes floatElement {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes rotateSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-pulse-lattice {
+  animation: pulseLattice 5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-float {
+  animation: floatElement 5s ease-in-out infinite;
+}
+
+.animate-rotate-slow {
+  animation: rotateSlow 40s linear infinite;
+  transform-origin: center;
+}
+
+.custom-underline {
+  position: relative;
+  display: inline-block;
+  color: #0284c7;
+}
+.custom-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0px;
+  width: 100%;
+  height: 2px;
+  background-color: rgba(14, 165, 233, 0.4);
+  border-radius: 1px;
+}
+
+/* Capability Cards */
+.capability-card-light {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  border-right: 1px solid rgba(226, 232, 240, 0.5);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.capability-card-light:hover {
+  background: rgba(14, 165, 233, 0.02);
+  box-shadow: inset 0 0 20px rgba(14, 165, 233, 0.015);
+}
+
+.glow-icon {
+  filter: drop-shadow(0 2px 6px rgba(14, 165, 233, 0.25));
+}
+
+/* Dark Tech Grid Backdrop */
+.dark-tech-grid {
+  background-color: #050814;
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(56, 189, 248, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.02) 1px, transparent 1px);
+}
+
+/* Glowing Neon Blue drop shadow for SVGs */
+.glow-neon-blue {
+  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.6)) drop-shadow(0 0 20px rgba(56, 189, 248, 0.25));
+}
+
+/* Pedestal gradient base */
+.pedestal-grad {
+  filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.6));
+}
+
+/* Keyframe animations for gears */
+@keyframes spin-clockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-counterclockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-clockwise 25s linear infinite;
+  transform-origin: center;
+}
+
+.animate-spin-reverse-slow {
+  animation: spin-counterclockwise 20s linear infinite;
+  transform-origin: center;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #050814;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}

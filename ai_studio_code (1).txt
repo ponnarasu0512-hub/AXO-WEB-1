@@ -1,0 +1,204 @@
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
+import { ArrowRight, Check } from "lucide-react";
+import { WordsPullUp, WordsPullUpMultiStyle, CharacterReveal } from "./components/Animations";
+
+export default function PrismaLanding() {
+  return (
+    <main className="bg-black text-primary">
+      <HeroSection />
+      <AboutSection />
+      <FeaturesSection />
+    </main>
+  );
+}
+
+function HeroSection() {
+  return (
+    <section className="h-screen w-full p-4 md:p-6 relative">
+      <div className="relative h-full w-full rounded-2xl md:rounded-[2rem] overflow-hidden bg-zinc-900">
+        {/* Background Video */}
+        <video 
+          autoPlay loop muted playsInline 
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_170732_8a9ccda6-5cff-4628-b164-059c500a2b41.mp4" type="video/mp4" />
+        </video>
+
+        {/* Overlays */}
+        <div className="absolute inset-0 noise-overlay opacity-[0.7] mix-blend-overlay pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/60 pointer-events-none" />
+
+        {/* Navbar */}
+        <nav className="absolute top-0 left-1/2 -translate-x-1/2 z-20">
+          <div className="bg-black rounded-b-2xl md:rounded-b-3xl px-4 py-2 md:px-8 flex items-center gap-3 sm:gap-6 md:gap-12 lg:gap-14">
+            {["Our story", "Collective", "Workshops", "Programs", "Inquiries"].map((item) => (
+              <a 
+                key={item} 
+                href="#" 
+                className="text-[10px] sm:text-xs md:text-sm transition-colors duration-300"
+                style={{ color: "rgba(225, 224, 204, 0.8)" }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "#E1E0CC")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(225, 224, 204, 0.8)")}
+              >
+                {item}
+              </a>
+            ))}
+          </div>
+        </nav>
+
+        {/* Content */}
+        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-12 z-10">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
+            <div className="md:col-span-8">
+              <WordsPullUp 
+                text="Prisma" 
+                showAsterisk 
+                className="text-[26vw] sm:text-[24vw] md:text-[22vw] lg:text-[20vw] xl:text-[19vw] 2xl:text-[20vw] font-medium leading-[0.85] tracking-[-0.07em]" 
+              />
+            </div>
+            
+            <div className="md:col-span-4 flex flex-col items-start gap-6 pb-4">
+              <motion.p 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5, duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                className="text-primary/70 text-xs sm:text-sm md:text-base leading-[1.2] max-w-[280px]"
+              >
+                Prisma is a worldwide network of visual artists, filmmakers and storytellers bound not by place, status or labels but by passion and hunger to unlock potential through our unique perspectives.
+              </motion.p>
+              
+              <motion.button 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.7, duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                className="group flex items-center gap-2 bg-primary rounded-full pl-6 pr-1.5 py-1.5 text-black font-medium text-sm sm:text-base transition-all hover:gap-3"
+              >
+                Join the lab
+                <div className="bg-black rounded-full w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center transition-transform group-hover:scale-110">
+                  <ArrowRight className="text-white w-4 h-4 sm:w-5 sm:h-5" />
+                </div>
+              </motion.button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function AboutSection() {
+  return (
+    <section className="bg-black py-32 px-6 flex flex-col items-center text-center">
+      <div className="max-w-6xl w-full">
+        <span className="text-primary text-[10px] sm:text-xs mb-8 inline-block tracking-widest uppercase">Visual arts</span>
+        
+        <div className="mb-20">
+          <WordsPullUpMultiStyle 
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl max-w-4xl mx-auto leading-[0.95] sm:leading-[0.9]"
+            segments={[
+              { text: "I am Marcus Chen,", className: "font-normal" },
+              { text: "a self-taught director.", className: "font-serif italic text-primary" },
+              { text: "I have skills in color grading, visual effects, and narrative design.", className: "font-normal" }
+            ]}
+          />
+        </div>
+
+        <div className="max-w-xl mx-auto">
+          <CharacterReveal text="Over the last seven years, I have worked with Parallax, a Berlin-based production house that crafts cinema, series, and Noir Studio in Paris. Together, we have created work that has earned international acclaim at several major festivals." />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FeaturesSection() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  const cards = [
+    { type: 'video' },
+    { 
+      id: '01', 
+      title: 'Project Storyboard.', 
+      icon: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260405_171918_4a5edc79-d78f-4637-ac8b-53c43c220606.png&w=1280&q=85',
+      items: ['Dynamic scene mapping', 'Real-time collaboration', 'Moodboard integration', 'Asset tracking'] 
+    },
+    { 
+      id: '02', 
+      title: 'Smart Critiques.', 
+      icon: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260405_171741_ed9845ab-f5b2-4018-8ce7-07cc01823522.png&w=1280&q=85',
+      items: ['AI visual analysis', 'Director’s notes overlay', 'Color palette validation'] 
+    },
+    { 
+      id: '03', 
+      title: 'Immersion Capsule.', 
+      icon: 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260405_171809_f56666dc-c099-4778-ad82-9ad4f209567b.png&w=1280&q=85',
+      items: ['Zero-distraction mode', 'Ambient soundscapes', 'Focus schedule sync'] 
+    }
+  ];
+
+  return (
+    <section className="min-h-screen bg-black py-24 px-4 md:px-6 relative">
+      <div className="absolute inset-0 bg-noise opacity-[0.15] pointer-events-none" />
+      
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="mb-16">
+          <WordsPullUpMultiStyle 
+            className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-left"
+            segments={[
+              { text: "Studio-grade workflows for visionary creators.", className: "text-primary block" },
+              { text: "Built for pure vision. Powered by art.", className: "text-gray-500 block" }
+            ]}
+          />
+        </div>
+
+        <div ref={ref} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 lg:h-[480px]">
+          {cards.map((card, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={isInView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.8, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }}
+              className={`rounded-2xl overflow-hidden flex flex-col ${card.type === 'video' ? '' : 'bg-[#121212] p-6'}`}
+            >
+              {card.type === 'video' ? (
+                <div className="relative h-full w-full min-h-[300px]">
+                  <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover">
+                    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260406_133058_0504132a-0cf3-4450-a370-8ea3b05c95d4.mp4" type="video/mp4" />
+                  </video>
+                  <div className="absolute bottom-6 left-6">
+                    <p className="text-[#E1E0CC] font-medium">Your creative canvas.</p>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <div className="flex justify-between items-start mb-8">
+                    <img src={card.icon} alt="" className="w-10 h-10 sm:w-12 sm:h-12 rounded object-cover" />
+                    <span className="text-gray-600 text-xs font-medium">({card.id})</span>
+                  </div>
+                  
+                  <h3 className="text-primary text-xl font-medium mb-6">{card.title}</h3>
+                  
+                  <div className="space-y-3 flex-grow">
+                    {card.items?.map((item, idx) => (
+                      <div key={idx} className="flex items-center gap-2">
+                        <Check className="text-primary w-4 h-4 shrink-0" />
+                        <span className="text-gray-400 text-xs sm:text-sm">{item}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <button className="mt-8 flex items-center gap-1 text-primary text-sm hover:underline group">
+                    Learn more
+                    <ArrowRight className="w-4 h-4 -rotate-45 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </button>
+                </>
+              )}
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
